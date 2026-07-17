@@ -1,0 +1,37 @@
+# ── Python (backend) ──
+__pycache__/
+*.pyc
+*.pyo
+
+# Configurazione sensibile
+backend/conad_config.json
+backend/.env
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Database SQLite
+*.db
+backend/cheapestcart.db
+
+# ── Node.js (frontend) ──
+frontend/node_modules/
+frontend/.expo/
+frontend/.metro-cache/
+frontend/dist/
+frontend/web-build/
+
+# Environment variables (frontend)
+frontend/.env

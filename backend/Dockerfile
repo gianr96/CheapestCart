@@ -1,0 +1,66 @@
+# ──────────────────────────────────────────────────────────────
+# Dockerfile — CheapestCart Microservice
+#
+# Build:   docker build -t cheapestcart .
+# Run:     docker run -p 8000:8000 cheapestcart
+# ──────────────────────────────────────────────────────────────
+
+FROM python:3.10-slim
+
+# ── Metadati ──
+LABEL maintainer="CheapestCart Team"
+LABEL description="Microservizio di confronto prezzi GDO"
+
+# ── Variabili d'ambiente ──
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONIOENCODING=utf-8
+
+WORKDIR /app
+
+# ── Dipendenze di sistema per Playwright Chromium ──
+# Necessarie per eseguire un browser headless in un container slim
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libglib2.0-0 \
+    libnss3 \
+    libnspr4 \
+    libdbus-1-3 \
+    libatk1.0-0 \
+    libatk-bridge2.0-0 \
+    libcups2 \
+    libdrm2 \
+    libxcb1 \
+    libxkbcommon0 \
+    libatspi2.0-0 \
+    libx11-6 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxext6 \
+    libxfixes3 \
+    libxrandr2 \
+    libgbm1 \
+    libpango-1.0-0 \
+    libcairo2 \
+    libasound2 \
+    libxshmfence1 \
+    fonts-liberation \
+    && rm -rf /var/lib/apt/lists/*
+
+# ── Installazione dipendenze Python ──
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# ── Installazione browser Playwright ──
+RUN playwright install chromium
+
+# ── Copia file di configurazione ──
+COPY .env .
+
+# ── Copia codice sorgente ──
+COPY . .
+
+# ── Porta esposta ──
+EXPOSE 8000
+
+# ── Avvio del server ──
+CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]

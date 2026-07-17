@@ -1,0 +1,14 @@
+# ── Core scraping & matching ──
+requests>=2.31.0
+thefuzz>=0.22.1
+python-Levenshtein>=0.25.0
+playwright>=1.60.0
+
+# ── API framework ──
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.6.4
+python-multipart>=0.0.9
+
+# ── Configuration ──
+python-dotenv>=1.0.1
